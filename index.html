@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Sales Calculator</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body{font-family:Arial;background:#f4f6f8;margin:0;display:flex;justify-content:center}
+        .container{max-width:420px;width:100%;background:#fff;padding:15px;box-shadow: 0 4px 8px rgba(0,0,0,0.1)}
+        header{background:#128C7E;color:#fff;text-align:center;padding:15px;font-size:18px;border-radius: 5px 5px 0 0}
+        label{font-weight:bold;margin-top:12px;display:block}
+        input{width:100%;padding:10px;margin-top:5px;border:1px solid #ccc;border-radius:4px;box-sizing: border-box}
+        .summary{background:#e5f5e5;padding:15px;margin-top:15px;border-radius:5px}
+        .result{font-size:18px;font-weight:bold}
+        .profit{color:green}
+        .loss{color:red}
+        button{width:100%;padding:12px;margin-top:15px;border:none;background:#128C7E;color:#fff;font-size:16px;border-radius:5px;cursor:pointer}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>📊 Daily Sales Calculator</header>
+
+    <label>දිනය</label>
+    <input type="date" id="date">
+
+    <label>උදේ මුදල (Opening Cash)</label>
+    <input type="number" id="opening" value="0">
+
+    <label>විකුණුම් මුළු මුදල (Total Sales)</label>
+    <input type="number" id="sales" value="0">
+
+    <label>වියදම් (Expenses)</label>
+    <input type="number" id="expenses" value="0">
+
+    <div class="summary">
+        <p>අවසන් මුදල: <span id="closing">0.00</span></p>
+        <p class="result">ලාභ / පාඩු: <span id="profit" class="profit">0.00</span></p>
+    </div>
+
+    <button onclick="calculate()">ගණනය කරන්න</button>
+</div>
+
+<script>
+    // Service Worker ලියාපදිංචි කිරීම
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('dailysale.js')
+                .then(reg => console.log("Service Worker Registered"))
+                .catch(err => console.log("Service Worker Failed", err));
+        });
+    }
+
+    function calculate(){
+        const opening = parseFloat(document.getElementById('opening').value) || 0;
+        const sales = parseFloat(document.getElementById('sales').value) || 0;
+        const expenses = parseFloat(document.getElementById('expenses').value) || 0;
+
+        const closing = opening + sales - expenses;
+        const profit = sales - expenses;
+
+        document.getElementById('closing').innerText = closing.toFixed(2);
+        
+        const profitEl = document.getElementById('profit');
+        profitEl.innerText = profit.toFixed(2);
+        profitEl.className = profit >= 0 ? 'profit' : 'loss';
+    }
+</script>
+</body>
+</html>

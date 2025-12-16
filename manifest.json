@@ -1,0 +1,15 @@
+{
+  "name": "Daily Sales App",
+  "short_name": "DailySales",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#128C7E",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2652/2652218.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
